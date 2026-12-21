@@ -380,3 +380,29 @@ This project is built on top of [wechat-decrypt](https://github.com/ylytdeng/wec
 ## ⭐ Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=freestylefly/wechat-cli&type=Date)](https://star-history.com/#freestylefly/wechat-cli&Date)
+
+
+## Authentication
+
+wechat-cli API uses bearer tokens (JWT).
+
+### Obtain a token
+```bash
+curl -X POST https://wechat-cli.example.com/api/auth/login \
+  -d '{"email":"you@example.com","password":"xxx"}'
+# → {"accessToken":"...","refreshToken":"..."}
+```
+
+### Use a token
+```bash
+curl -H 'Authorization: Bearer $TOKEN' https://wechat-cli.example.com/api/v1/items
+```
+
+### Token Lifecycle
+| Token | TTL | Refreshable |
+|-------|-----|-------------|
+| Access | 15 min | No |
+| Refresh | 7 days | Yes (rotating) |
+
+### Scopes
+`read:items`, `write:items`, `admin:users`, `admin:system`
